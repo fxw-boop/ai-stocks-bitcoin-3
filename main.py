@@ -9,8 +9,10 @@ MAX_CHARS = 180
 
 def validate(text: str) -> str:
     assert text.strip(), "entry must not be blank"
-    assert "\n" not in text, "entry must be a single line"
-    assert len(text) <= MAX_CHARS, f"entry exceeds {MAX_CHARS} characters"
+    assert text == text.strip(), "entry must not have stray outer whitespace"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert 1 <= len(text) <= MAX_CHARS, f"entry must be 1-{MAX_CHARS} characters"
+    text.encode("utf-8")  # gate reads UTF-8; fail here rather than at scoring
     return text
 
 
